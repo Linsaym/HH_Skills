@@ -1,6 +1,6 @@
 <template>
   <footer class="footer">
-    <p>HH Skills v1.0.0</p>
+    <p>HH Skills v2.0.0</p>
   </footer>
 </template>
 

@@ -31,8 +31,8 @@
       </div>
     </div>
 
-    <!-- Основной контент -->
-    <div class="container">
+    <!-- Основной контент с прокруткой -->
+    <div class="container scrollable-content">
       <AppHeader/>
 
       <main class="main-content">
@@ -176,12 +176,34 @@ const registerShortcut = () => {
 }
 
 .app {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  user-select: none;
+}
+
+.container {
+  flex: 1;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 32px 20px;
   background: #1a1a1a;
   display: flex;
   flex-direction: column;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  user-select: none;
+  overflow-y: auto;
+  min-height: 0;
+  /* Скрываем скроллбар для этого контейнера */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.container::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Кастомная верхняя панель */
@@ -256,18 +278,6 @@ const registerShortcut = () => {
 .titlebar-btn svg {
   width: 12px;
   height: 12px;
-}
-
-/* Основной контейнер */
-.container {
-  flex: 1;
-  max-width: 720px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 24px 32px 20px;
-  background: #1a1a1a;
-  display: flex;
-  flex-direction: column;
 }
 
 .main-content {

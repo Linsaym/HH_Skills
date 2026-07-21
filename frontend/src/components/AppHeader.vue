@@ -1,7 +1,7 @@
 <template>
   <header class="header">
     <h1 class="title">HH Skills</h1>
-    <p class="subtitle">Сервер управления навыками</p>
+    <p class="subtitle">Комфортное подтверждение навыков</p>
   </header>
 </template>
 

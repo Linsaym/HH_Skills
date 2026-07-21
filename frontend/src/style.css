@@ -1,26 +1,48 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE и Edge */
 }
 
-body {
-    background: #1a1a1a;
-    min-height: 100vh;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-    color: #888888;
-    overflow: hidden;
+*::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+    width: 0;
+    height: 0;
+}
+
+/* Если нужно скрыть только в определенных элементах */
+.hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* Убираем прокрутку у body */
 }
 
 #app {
-    min-height: 100vh;
-    background: #1a1a1a;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Предотвращаем прокрутку всего приложения */
 }
 
-/* Глобальные стили для скроллбара */
+/* Стили для контейнера, который будет прокручиваться */
+.scrollable-content {
+    flex: 1;
+    overflow-y: auto; /* Включаем вертикальную прокрутку */
+    padding: 20px;
+}
+
+/* Настройка скроллбара (уже есть, но можно улучшить) */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -28,27 +50,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #333333;
-    border-radius: 3px;
+    background: #3a3a3a;
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #444444;
-}
-
-/* Убираем стрелки у input type number */
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-input[type=number] {
-    -moz-appearance: textfield;
-}
-
-/* Убираем выделение текста при клике */
-.no-select {
-    user-select: none;
-    -webkit-user-select: none;
+    background: #4a4a4a;
 }
