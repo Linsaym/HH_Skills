@@ -34,7 +34,7 @@ func main() {
 			WebviewIsTransparent:              false,
 			WindowIsTranslucent:               false,
 			DisableWindowIcon:                 false,
-			DisableFramelessWindowDecorations: true,
+			DisableFramelessWindowDecorations: false,
 			Theme:                             windows.SystemDefault,
 		},
 	})
