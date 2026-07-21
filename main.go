@@ -21,23 +21,21 @@ func main() {
 		Title:     "HH_Skills",
 		Width:     780,
 		Height:    550,
-		MinWidth:  600,
-		MinHeight: 450,
+		Frameless: true,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
-		BackgroundColour: &options.RGBA{R: 13, G: 13, B: 13, A: 1},
+		BackgroundColour: &options.RGBA{R: 136, G: 136, B: 136, A: 1},
 		OnStartup:        app.Startup,
 		Bind: []interface{}{
 			app,
 		},
-		Frameless: true, // <-- Убирает рамку и заголовок
 		Windows: &windows.Options{
-			// DisableFramelessWindowDecorations: true, // <-- Раскомментируйте, чтобы скрыть кнопки управления
-			WebviewIsTransparent: false,
-			WindowIsTranslucent:  false,
-			DisableWindowIcon:    false,
-			Theme:                windows.SystemDefault,
+			WebviewIsTransparent:              false,
+			WindowIsTranslucent:               false,
+			DisableWindowIcon:                 false,
+			DisableFramelessWindowDecorations: true,
+			Theme:                             windows.SystemDefault,
 		},
 	})
 

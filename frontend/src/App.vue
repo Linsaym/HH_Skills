@@ -1,5 +1,37 @@
 <template>
   <div id="app" class="app">
+    <!-- Кастомная верхняя панель -->
+    <div class="titlebar">
+      <div class="titlebar-drag" @dblclick="toggleMaximize">
+        <div class="titlebar-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="#888888" stroke-width="1.5"/>
+            <path d="M5 2V5H2" stroke="#888888" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="titlebar-title">HH Skills</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn minimize" @click="minimizeWindow" title="Свернуть">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <rect x="2" y="5" width="8" height="1.5" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="titlebar-btn maximize" @click="toggleMaximize" title="Развернуть">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <rect x="1.5" y="1.5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <button class="titlebar-btn close" @click="closeWindow" title="Закрыть">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Основной контент -->
     <div class="container">
       <AppHeader/>
 
@@ -42,7 +74,43 @@ const isStarting = ref(false)
 const serverRunning = ref(false)
 const serverStatus = ref(null)
 
-// Методы
+// Методы для управления окном
+const minimizeWindow = () => {
+  try {
+    if (window.runtime && window.runtime.WindowMinimise) {
+      window.runtime.WindowMinimise()
+    } else if (window.wails && window.wails.Runtime) {
+      window.wails.Runtime.WindowMinimise()
+    }
+  } catch (error) {
+    console.error('Failed to minimize window:', error)
+  }
+}
+
+const toggleMaximize = () => {
+  try {
+    if (window.runtime && window.runtime.WindowToggleMaximise) {
+      window.runtime.WindowToggleMaximise()
+    } else if (window.wails && window.wails.Runtime) {
+      window.wails.Runtime.WindowToggleMaximise()
+    }
+  } catch (error) {
+    console.error('Failed to toggle maximize:', error)
+  }
+}
+
+const closeWindow = () => {
+  try {
+    if (window.runtime && window.runtime.Quit) {
+      window.runtime.Quit()
+    } else if (window.wails && window.wails.Runtime) {
+      window.wails.Runtime.Quit()
+    }
+  } catch (error) {
+    console.error('Failed to close window:', error)
+  }
+}
+
 const startServer = async () => {
   if (isStarting.value) return
 
@@ -50,7 +118,6 @@ const startServer = async () => {
   serverStatus.value = {status: 'loading', message: 'Запуск сервера...'}
 
   try {
-    // Имитация запуска сервера
     await new Promise(resolve => setTimeout(resolve, 1500))
 
     serverRunning.value = true
@@ -78,29 +145,122 @@ const registerShortcut = () => {
 </script>
 
 <style scoped>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .app {
   min-height: 100vh;
-  background: #0d0d0d;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  user-select: none;
+}
+
+/* Кастомная верхняя панель */
+.titlebar {
+  height: 38px;
+  min-height: 38px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-bottom: 1px solid #2a2a2a;
+  flex-shrink: 0;
+}
+
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 100%;
+  -webkit-app-region: drag;
+  cursor: default;
+}
+
+.titlebar-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  padding: 20px;
+  opacity: 0.6;
+  -webkit-app-region: drag;
 }
 
+.titlebar-title {
+  color: #888888;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  -webkit-app-region: drag;
+}
+
+.titlebar-controls {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #888888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.titlebar-btn:hover {
+  background: #2a2a2a;
+  color: #cccccc;
+}
+
+.titlebar-btn.close:hover {
+  background: #8b1a1a;
+  color: #ffffff;
+}
+
+.titlebar-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Основной контейнер */
 .container {
+  flex: 1;
   max-width: 720px;
   width: 100%;
+  margin: 0 auto;
+  padding: 24px 32px 20px;
   background: #1a1a1a;
-  border-radius: 16px;
-  padding: 28px 32px 24px;
-  border: 1px solid #2a2a2a;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
 }
 
 .main-content {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 16px 12px;
+  }
+
+  .titlebar-title {
+    font-size: 0.75rem;
+  }
 }
 </style>

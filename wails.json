@@ -11,20 +11,21 @@
     "email": "leva397@mail.ru"
   },
   "windows": {
-    "resizable": true,
+    "resizable": false,
     "fullscreen": false,
     "alwaysOnTop": false,
     "width": 780,
     "height": 550,
-    "minWidth": 600,
-    "minHeight": 450,
+    "minWidth": 780,
+    "maxWidth": 780,
+    "minHeight": 550,
+    "maxHeight": 550,
     "title": "HH Skills",
-    "backgroundColor": "#0d0d0d",
+    "backgroundColor": "#1a1a1a",
     "frameless": true,
     "zoomFactor": 1.0,
     "webviewIsTransparent": false,
     "windowIsTranslucent": false,
-    "disableResize": false,
-    "customTitlebar": false
+    "disableResize": true
   }
 }
