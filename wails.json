@@ -14,18 +14,20 @@
     "resizable": false,
     "fullscreen": false,
     "alwaysOnTop": false,
-    "width": 780,
-    "height": 550,
-    "minWidth": 780,
-    "maxWidth": 780,
-    "minHeight": 550,
-    "maxHeight": 550,
+    "width": 860,
+    "height": 620,
+    "minWidth": 860,
+    "maxWidth": 860,
+    "minHeight": 620,
+    "maxHeight": 620,
     "title": "HH Skills",
     "backgroundColor": "#1a1a1a",
     "frameless": true,
     "zoomFactor": 1.0,
     "webviewIsTransparent": false,
     "windowIsTranslucent": false,
-    "disableResize": true
+    "disableResize": true,
+    "cssDragProperty": "drag",
+    "cssDragValue": "drag"
   }
 }

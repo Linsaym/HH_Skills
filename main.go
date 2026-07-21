@@ -19,13 +19,13 @@ func main() {
 	// Create application with options
 	err := wails.Run(&options.App{
 		Title:     "HH_Skills",
-		Width:     780,
-		Height:    550,
+		Width:     860,
+		Height:    620,
 		Frameless: true,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
-		BackgroundColour: &options.RGBA{R: 136, G: 136, B: 136, A: 1},
+		BackgroundColour: &options.RGBA{R: 26, G: 26, B: 26, A: 1},
 		OnStartup:        app.Startup,
 		Bind: []interface{}{
 			app,

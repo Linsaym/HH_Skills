@@ -2,11 +2,11 @@
   <div id="app" class="app">
     <!-- Кастомная верхняя панель -->
     <div class="titlebar">
-      <div class="titlebar-drag" @dblclick="toggleMaximize">
+      <div class="titlebar-drag-area" @mousedown="startDrag">
         <div class="titlebar-icon">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="12" height="12" rx="2" stroke="#888888" stroke-width="1.5"/>
-            <path d="M5 2V5H2" stroke="#888888" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="#666666" stroke-width="1.5"/>
+            <path d="M5 2V5H2" stroke="#666666" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
         <span class="titlebar-title">HH Skills</span>
@@ -73,6 +73,30 @@ const selectedShortcut = ref('ctrl+shift+h')
 const isStarting = ref(false)
 const serverRunning = ref(false)
 const serverStatus = ref(null)
+
+// Drag and drop через Wails Runtime
+const startDrag = (event) => {
+  // Проверяем, что клик не по кнопкам управления
+  if (event.target.closest('.titlebar-controls')) {
+    return
+  }
+
+  try {
+    // Используем Wails Runtime для перетаскивания
+    if (window.runtime && window.runtime.WindowStartDrag) {
+      window.runtime.WindowStartDrag()
+    } else if (window.wails && window.wails.Runtime && window.wails.Runtime.WindowStartDrag) {
+      window.wails.Runtime.WindowStartDrag()
+    } else {
+      // Альтернативный метод для WebView2
+      if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.postMessage('drag')
+      }
+    }
+  } catch (error) {
+    console.error('Failed to start drag:', error)
+  }
+}
 
 // Методы для управления окном
 const minimizeWindow = () => {
@@ -162,9 +186,9 @@ const registerShortcut = () => {
 
 /* Кастомная верхняя панель */
 .titlebar {
-  height: 38px;
-  min-height: 38px;
-  background: #1a1a1a;
+  height: 40px;
+  min-height: 40px;
+  background: #111111;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -173,22 +197,22 @@ const registerShortcut = () => {
   flex-shrink: 0;
 }
 
-.titlebar-drag {
+/* Область для перетаскивания */
+.titlebar-drag-area {
   display: flex;
   align-items: center;
   gap: 10px;
   flex: 1;
   height: 100%;
-  -webkit-app-region: drag;
   cursor: default;
+  padding-left: 4px;
 }
 
 .titlebar-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.6;
-  -webkit-app-region: drag;
+  opacity: 0.5;
 }
 
 .titlebar-title {
@@ -196,22 +220,21 @@ const registerShortcut = () => {
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.3px;
-  -webkit-app-region: drag;
 }
 
+/* Кнопки управления */
 .titlebar-controls {
   display: flex;
   gap: 4px;
-  -webkit-app-region: no-drag;
 }
 
 .titlebar-btn {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
-  color: #888888;
+  color: #666666;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -222,7 +245,7 @@ const registerShortcut = () => {
 
 .titlebar-btn:hover {
   background: #2a2a2a;
-  color: #cccccc;
+  color: #aaaaaa;
 }
 
 .titlebar-btn.close:hover {
@@ -261,6 +284,11 @@ const registerShortcut = () => {
 
   .titlebar-title {
     font-size: 0.75rem;
+  }
+
+  .titlebar-btn {
+    width: 28px;
+    height: 28px;
   }
 }
 </style>
