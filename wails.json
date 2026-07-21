@@ -9,5 +9,22 @@
   "author": {
     "name": "Lev",
     "email": "leva397@mail.ru"
+  },
+  "windows": {
+    "resizable": true,
+    "fullscreen": false,
+    "alwaysOnTop": false,
+    "width": 780,
+    "height": 550,
+    "minWidth": 600,
+    "minHeight": 450,
+    "title": "HH Skills",
+    "backgroundColor": "#0d0d0d",
+    "frameless": true,
+    "zoomFactor": 1.0,
+    "webviewIsTransparent": false,
+    "windowIsTranslucent": false,
+    "disableResize": false,
+    "customTitlebar": false
   }
 }
