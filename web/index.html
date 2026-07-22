@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HH Skills - Помощник</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключаем highlight.js для подсветки кода -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>HH Skills Помощник</h1>
+        <p>Подключение к основному компьютеру: <span id="connectionStatus">Подключено</span></p>
+    </header>
+
+    <main>
+        <section class="screenshot-section">
+            <h2>Скриншот задачи</h2>
+            <div id="screenshotContainer">
+                <div class="drop-zone" id="dropZone">
+                    <p>Перетащите скриншот сюда или нажмите для выбора</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple>
+                </div>
+                <div id="imagePreview" class="hidden">
+                    <img id="screenshotPreview" src="#" alt="Скриншот">
+                    <button id="clearImage">Очистить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="code-section">
+            <h2>Ответ для печати</h2>
+            <div class="code-editor">
+                <textarea id="codeInput" placeholder="Вставьте текст ответа здесь..."></textarea>
+                <div class="code-actions">
+                    <button id="sendToType">Отправить на печать (Alt+S)</button>
+                    <button id="formatCode">Форматировать код</button>
+                </div>
+            </div>
+            <div id="codePreview" class="hidden">
+                <h3>Предпросмотр:</h3>
+                <pre><code id="highlightedCode" class="javascript"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>HH Skills &copy; 2024</p>
+    </footer>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
